@@ -1,0 +1,250 @@
+/* HowItWorks Section */
+.howitworks-section {
+  padding-top: 80px;
+  padding-bottom: 80px;
+  background-color: #fbfcfd;
+}
+
+/* Container */
+.howitworks-container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 640px) {
+  .howitworks-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .howitworks-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+/* Header */
+.howitworks-header {
+  text-align: center;
+  margin-bottom: 64px;
+  display: flex;
+  justify-content: center;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .howitworks-header {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+/* Title */
+.howitworks-title {
+  font-size: 34px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 24px;
+  line-height: 1.2;
+  display: inline-block;
+  text-align: center;
+}
+
+@media (min-width: 1024px) {
+  .howitworks-title {
+    font-size: 48px;
+    white-space: nowrap;
+  }
+}
+
+.howitworks-title-yellow {
+  color: #f5c800;
+}
+
+.howitworks-title-blue {
+  color: #37648c;
+}
+
+.howitworks-title-orange {
+  color: #ff8219;
+}
+
+/* Steps Container */
+.howitworks-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 1152px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 1024px) {
+  .howitworks-steps {
+    gap: 0;
+  }
+}
+
+/* Step */
+.howitworks-step {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .howitworks-step {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+  }
+
+  .howitworks-step-odd {
+    grid-auto-flow: dense;
+  }
+}
+
+/* Step Content */
+.howitworks-step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 1024px) {
+  .howitworks-step-content-odd {
+    grid-column-start: 2;
+  }
+}
+
+/* Step Number */
+.howitworks-step-number-wrapper {
+  display: inline-block;
+}
+
+.howitworks-step-number {
+  font-size: 72px;
+  font-weight: 700;
+  opacity: 0.2;
+  line-height: 1;
+}
+
+/* Step Header */
+.howitworks-step-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Step Icon Wrapper */
+.howitworks-step-icon-wrapper {
+  padding: 16px;
+  border-radius: 16px;
+  flex-shrink: 0;
+}
+
+/* Step Icon */
+.howitworks-step-icon {
+  width: 32px;
+  height: 32px;
+}
+
+/* Step Title */
+.howitworks-step-title {
+  font-size: 30px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Step Description */
+.howitworks-step-description {
+  font-size: 20px;
+  color: #4B5563;
+  line-height: 1.625;
+  margin: 0;
+}
+
+/* Step Image Wrapper */
+.howitworks-step-image-wrapper {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .howitworks-step-image-wrapper-odd {
+    grid-column-start: 1;
+    grid-row-start: 1;
+  }
+}
+
+/* Step Image Container */
+.howitworks-step-image-container {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.howitworks-step-image-container:hover .howitworks-step-image {
+  transform: scale(1.05);
+}
+
+/* Step Image */
+.howitworks-step-image {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s;
+}
+
+/* CTA */
+.howitworks-cta {
+  text-align: center;
+  margin-top: 64px;
+  max-width: 672px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* CTA Text */
+.howitworks-cta-text {
+  font-size: 20px;
+  color: #374151;
+  margin-bottom: 24px;
+  margin-top: 0;
+}
+
+/* CTA Button */
+.howitworks-cta-button {
+  background-color: #ff8219;
+  color: white;
+  font-weight: 600;
+  padding: 16px 16px;
+  font-size: 16px;
+  border-radius: 12px;
+  transition: all 0.3s;
+  width: 100%;
+  border: none;
+}
+
+.howitworks-cta-button:hover {
+  background-color: #e67415;
+  transform: scale(1.05);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+@media (min-width: 640px) {
+  .howitworks-cta-button {
+    padding: 24px 40px;
+    font-size: 18px;
+    width: auto;
+  }
+}

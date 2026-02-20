@@ -116,29 +116,29 @@ export default function TrocarSenhaPage() {
     if (!mensagem) return {};
     if (tipoMsg === "sucesso") {
       return {
-        background: "rgba(34,197,94,0.12)",
-        border: "1px solid rgba(34,197,94,0.35)",
-        color: "#bbf7d0",
+        background: "#d1fae5",
+        border: "1px solid #6ee7b7",
+        color: "#065f46",
       };
     }
     if (tipoMsg === "aviso") {
       return {
-        background: "rgba(245,158,11,0.12)",
-        border: "1px solid rgba(245,158,11,0.35)",
-        color: "#fde68a",
+        background: "#fef3c7",
+        border: "1px solid #fde68a",
+        color: "#b45309",
       };
     }
     if (tipoMsg === "info") {
       return {
-        background: "rgba(59,130,246,0.12)",
-        border: "1px solid rgba(59,130,246,0.35)",
-        color: "#bfdbfe",
+        background: "#dbeafe",
+        border: "1px solid #bfdbfe",
+        color: "#1e40af",
       };
     }
     return {
-      background: "rgba(239,68,68,0.12)",
-      border: "1px solid rgba(239,68,68,0.35)",
-      color: "#fecaca",
+      background: "#fee2e2",
+      border: "1px solid #fecaca",
+      color: "#b91c1c",
     };
   })();
 
@@ -172,12 +172,21 @@ export default function TrocarSenhaPage() {
               flex: 1,
               padding: "10px 12px",
               borderRadius: 8,
-              border: "1px solid #374151",
-              backgroundColor: "#020617",
-              color: "#f9fafb",
+              border: "1px solid #d1d5db",
+              backgroundColor: "white",
+              color: "#111827",
               fontSize: 14,
               outline: "none",
               opacity: disabled ? 0.75 : 1,
+              transition: "all 0.2s",
+            }}
+            onFocus={(e) => {
+              e.target.style.borderColor = "#ff8219";
+              e.target.style.boxShadow = "0 0 0 3px rgba(255, 130, 25, 0.1)";
+            }}
+            onBlur={(e) => {
+              e.target.style.borderColor = "#d1d5db";
+              e.target.style.boxShadow = "none";
             }}
             placeholder={placeholder}
             disabled={disabled}
@@ -190,13 +199,26 @@ export default function TrocarSenhaPage() {
             style={{
               padding: "10px 12px",
               borderRadius: 8,
-              border: "1px solid #374151",
-              backgroundColor: "#0b1220",
-              color: "#f9fafb",
+              border: "1px solid #d1d5db",
+              backgroundColor: "white",
+              color: "#6b7280",
               cursor: disabled ? "not-allowed" : "pointer",
               fontSize: 13,
               whiteSpace: "nowrap",
               opacity: disabled ? 0.7 : 1,
+              transition: "all 0.2s",
+            }}
+            onMouseEnter={(e) => {
+              if (!disabled) {
+                e.target.style.borderColor = "#ff8219";
+                e.target.style.color = "#ff8219";
+              }
+            }}
+            onMouseLeave={(e) => {
+              if (!disabled) {
+                e.target.style.borderColor = "#d1d5db";
+                e.target.style.color = "#6b7280";
+              }
             }}
             disabled={disabled}
             title={mostrar ? "Ocultar senha" : "Mostrar senha"}
@@ -215,8 +237,8 @@ export default function TrocarSenhaPage() {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "#0f172a",
-        color: "#f9fafb",
+        backgroundColor: "#fcfbfa",
+        color: "#111827",
         padding: 16,
       }}
     >
@@ -226,15 +248,15 @@ export default function TrocarSenhaPage() {
           maxWidth: 440,
           padding: 24,
           borderRadius: 16,
-          backgroundColor: "#020617",
-          boxShadow: "0 10px 30px rgba(0,0,0,0.4)",
-          border: "1px solid #1f2937",
+          backgroundColor: "white",
+          boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
+          border: "1px solid #e5e7eb",
         }}
       >
-        <h1 style={{ fontSize: 22, marginBottom: 8, textAlign: "center" }}>
+        <h1 style={{ fontSize: 22, marginBottom: 8, textAlign: "center", color: "#111827" }}>
           Trocar senha
         </h1>
-        <p style={{ fontSize: 14, marginBottom: 18, textAlign: "center", color: "#9ca3af" }}>
+        <p style={{ fontSize: 14, marginBottom: 18, textAlign: "center", color: "#6b7280" }}>
           Defina uma nova senha para continuar usando o sistema.
         </p>
 
@@ -260,9 +282,9 @@ export default function TrocarSenhaPage() {
               borderRadius: 12,
               fontSize: 13,
               lineHeight: 1.35,
-              background: "rgba(59,130,246,0.10)",
-              border: "1px solid rgba(59,130,246,0.25)",
-              color: "#bfdbfe",
+              background: "#dbeafe",
+              border: "1px solid #bfdbfe",
+              color: "#1e40af",
             }}
           >
             Regras: mínimo 8 caracteres, com maiúscula, minúscula e número.
@@ -277,7 +299,7 @@ export default function TrocarSenhaPage() {
             onChange={setSenhaAtual}
             mostrar={mostrarAtual}
             setMostrar={setMostrarAtual}
-            placeholder="Digite sua senha atual"
+            placeholder="Informe sua senha atual"
             inputRef={inputAtualRef}
             disabled={carregando}
             autoComplete="current-password"
@@ -290,7 +312,7 @@ export default function TrocarSenhaPage() {
             onChange={setNovaSenha}
             mostrar={mostrarNova}
             setMostrar={setMostrarNova}
-            placeholder="Digite a nova senha"
+            placeholder="Crie uma nova senha"
             disabled={carregando}
             autoComplete="new-password"
           />
@@ -302,7 +324,7 @@ export default function TrocarSenhaPage() {
             onChange={setConfirmarSenha}
             mostrar={mostrarConfirmar}
             setMostrar={setMostrarConfirmar}
-            placeholder="Digite a nova senha novamente"
+            placeholder="Confirme a nova senha"
             disabled={carregando}
             autoComplete="new-password"
           />
@@ -315,14 +337,27 @@ export default function TrocarSenhaPage() {
               style={{
                 flex: 1,
                 padding: "10px 12px",
-                borderRadius: 999,
-                border: "1px solid #374151",
+                borderRadius: 8,
+                border: "2px solid #d1d5db",
                 fontSize: 14,
                 fontWeight: 600,
                 cursor: carregando ? "not-allowed" : "pointer",
-                background: "transparent",
-                color: "#f9fafb",
+                background: "white",
+                color: "#374151",
                 opacity: carregando ? 0.7 : 1,
+                transition: "all 0.2s",
+              }}
+              onMouseEnter={(e) => {
+                if (!carregando) {
+                  e.target.style.backgroundColor = "#f9fafb";
+                  e.target.style.borderColor = "#9ca3af";
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (!carregando) {
+                  e.target.style.backgroundColor = "white";
+                  e.target.style.borderColor = "#d1d5db";
+                }
               }}
             >
               Voltar
@@ -334,15 +369,25 @@ export default function TrocarSenhaPage() {
               style={{
                 flex: 1,
                 padding: "10px 12px",
-                borderRadius: 999,
+                borderRadius: 8,
                 border: "none",
                 fontSize: 14,
-                fontWeight: 700,
+                fontWeight: 600,
                 cursor: carregando ? "not-allowed" : "pointer",
-                background:
-                  "linear-gradient(135deg, #22c55e 0%, #16a34a 40%, #22c55e 100%)",
-                color: "#020617",
+                background: "#ff8219",
+                color: "white",
                 opacity: carregando ? 0.7 : 1,
+                transition: "all 0.2s",
+              }}
+              onMouseEnter={(e) => {
+                if (!carregando) {
+                  e.target.style.backgroundColor = "#e67415";
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (!carregando) {
+                  e.target.style.backgroundColor = "#ff8219";
+                }
               }}
             >
               {carregando ? "Salvando..." : "Salvar nova senha"}

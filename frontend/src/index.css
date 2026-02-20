@@ -128,8 +128,9 @@ body {
 .form-field input:focus,
 .form-field textarea:focus {
   outline: none;
-  border-color: #1c7c54;
-  box-shadow: 0 0 0 1px rgba(28, 124, 84, 0.2);
+  border-color: #ff8219;
+  border-width: 2px;
+  
 }
 
 .form-field small {
@@ -599,4 +600,50 @@ body {
 .vt-modal-body {
   padding: 16px;
   overflow-y: auto;
+}
+
+/* ============================================
+   COR DA SELEÇÃO DE TEXTO - LARANJA
+   ============================================ */
+
+/* Para Chrome, Safari, Edge e Opera */
+::selection {
+  background-color: #ff8219;  /* Laranja */
+  color: white;                /* Texto branco */
+}
+
+/* Para Firefox */
+::-moz-selection {
+  background-color: #ff8219;  /* Laranja */
+  color: white;                /* Texto branco */
+}
+
+/* ============================================
+   BARRA DE SCROLL CUSTOMIZADA - LARANJA
+   ============================================ */
+
+/* Scrollbar para navegadores Webkit (Chrome, Safari, Edge, Opera) */
+::-webkit-scrollbar {
+  width: 8px;        /* Largura da scrollbar vertical */
+  height: 8px;       /* Altura da scrollbar horizontal */
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;  /* Cor do trilho (fundo) */
+  border-radius: 4px;   /* Bordas arredondadas */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff8219;   /* Cor do thumb (barra) - LARANJA */
+  border-radius: 4px;   /* Bordas arredondadas */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e67415;   /* Cor quando passa o mouse - Laranja mais escuro */
+}
+
+/* Scrollbar para Firefox */
+* {
+  scrollbar-width: thin;                    /* Largura fina */
+  scrollbar-color: #ff8219 #f1f1f1;         /* thumb cor | track cor */
 }

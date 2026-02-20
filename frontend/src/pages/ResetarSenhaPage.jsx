@@ -50,12 +50,12 @@ export default function ResetarSenhaPage() {
 
   function alertStyle() {
     if (tipoMsg === "sucesso")
-      return { background: "#052e16", border: "1px solid #166534", color: "#86efac" };
+      return { background: "#d1fae5", border: "1px solid #6ee7b7", color: "#065f46" };
     if (tipoMsg === "aviso")
-      return { background: "#451a03", border: "1px solid #92400e", color: "#fde68a" };
+      return { background: "#fef3c7", border: "1px solid #fde68a", color: "#b45309" };
     if (tipoMsg === "info")
-      return { background: "#020617", border: "1px solid #1f2937", color: "#bfdbfe" };
-    return { background: "#450a0a", border: "1px solid #7f1d1d", color: "#fca5a5" };
+      return { background: "#dbeafe", border: "1px solid #bfdbfe", color: "#1e40af" };
+    return { background: "#fee2e2", border: "1px solid #fecaca", color: "#b91c1c" };
   }
 
   async function handleSubmit(e) {
@@ -122,8 +122,8 @@ export default function ResetarSenhaPage() {
   return (
     <div style={wrapperStyle}>
       <div style={cardStyle}>
-        <h1 style={{ textAlign: "center", fontSize: 22 }}>Redefinir senha</h1>
-        <p style={{ textAlign: "center", fontSize: 13, color: "#9ca3af" }}>
+        <h1 style={{ textAlign: "center", fontSize: 22, color: "#111827", marginBottom: 8 }}>Redefinir senha</h1>
+        <p style={{ textAlign: "center", fontSize: 14, color: "#6b7280", marginBottom: 18 }}>
           Defina uma nova senha para sua conta.
         </p>
 
@@ -133,7 +133,16 @@ export default function ResetarSenhaPage() {
 
             {(tipoMsg === "aviso" || tipoMsg === "erro") && (
               <div style={{ marginTop: 10 }}>
-                <button onClick={() => navigate("/esqueci-senha")} style={linkBtn}>
+                <button 
+                  onClick={() => navigate("/esqueci-senha")} 
+                  style={linkBtn}
+                  onMouseEnter={(e) => {
+                    e.target.style.color = "#e67415";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.target.style.color = "#ff8219";
+                  }}
+                >
                   Solicitar novo link
                 </button>
               </div>
@@ -141,7 +150,16 @@ export default function ResetarSenhaPage() {
 
             {tipoMsg === "sucesso" && (
               <div style={{ marginTop: 10 }}>
-                <button onClick={() => navigate("/login")} style={linkBtn}>
+                <button 
+                  onClick={() => navigate("/login")} 
+                  style={linkBtn}
+                  onMouseEnter={(e) => {
+                    e.target.style.color = "#e67415";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.target.style.color = "#ff8219";
+                  }}
+                >
                   Ir para login
                 </button>
               </div>
@@ -158,6 +176,7 @@ export default function ResetarSenhaPage() {
             setMostrar={setMostrar1}
             inputRef={inputNovaRef}
             disabled={carregando}
+            placeholder="Crie uma nova senha (mín. 8 caracteres)"
           />
 
           <CampoSenha
@@ -167,9 +186,24 @@ export default function ResetarSenhaPage() {
             mostrar={mostrar2}
             setMostrar={setMostrar2}
             disabled={carregando}
+            placeholder="Digite a senha novamente"
           />
 
-          <button type="submit" disabled={carregando} style={submitBtn(carregando)}>
+          <button 
+            type="submit" 
+            disabled={carregando} 
+            style={submitBtn(carregando)}
+            onMouseEnter={(e) => {
+              if (!carregando) {
+                e.target.style.backgroundColor = "#e67415";
+              }
+            }}
+            onMouseLeave={(e) => {
+              if (!carregando) {
+                e.target.style.backgroundColor = "#ff8219";
+              }
+            }}
+          >
             {carregando ? "Salvando..." : "Salvar nova senha"}
           </button>
         </form>
@@ -178,10 +212,10 @@ export default function ResetarSenhaPage() {
   );
 }
 
-function CampoSenha({ label, value, setValue, mostrar, setMostrar, inputRef, disabled }) {
+function CampoSenha({ label, value, setValue, mostrar, setMostrar, inputRef, disabled, placeholder }) {
   return (
     <div style={{ marginBottom: 14 }}>
-      <label style={{ fontSize: 13 }}>{label}</label>
+      <label style={{ fontSize: 14, fontWeight: 500, color: "#374151", display: "block", marginBottom: 4 }}>{label}</label>
       <div style={{ display: "flex", gap: 8 }}>
         <input
           ref={inputRef}
@@ -190,16 +224,40 @@ function CampoSenha({ label, value, setValue, mostrar, setMostrar, inputRef, dis
           onChange={(e) => setValue(e.target.value)}
           required
           disabled={disabled}
+          placeholder={placeholder}
           style={inputStyle}
+          onFocus={(e) => {
+            e.target.style.borderColor = "#ff8219";
+            e.target.style.boxShadow = "0 0 0 3px rgba(255, 130, 25, 0.1)";
+          }}
+          onBlur={(e) => {
+            e.target.style.borderColor = "#d1d5db";
+            e.target.style.boxShadow = "none";
+          }}
         />
-        <button type="button" onClick={() => setMostrar(v => !v)} style={eyeBtn}>
+        <button 
+          type="button" 
+          onClick={() => setMostrar(v => !v)} 
+          style={eyeBtn}
+          onMouseEnter={(e) => {
+            if (!disabled) {
+              e.target.style.borderColor = "#ff8219";
+              e.target.style.color = "#ff8219";
+            }
+          }}
+          onMouseLeave={(e) => {
+            if (!disabled) {
+              e.target.style.borderColor = "#d1d5db";
+              e.target.style.color = "#6b7280";
+            }
+          }}
+        >
           {mostrar ? "Ocultar" : "Ver"}
         </button>
       </div>
     </div>
   );
 }
-
 /* ===== estilos ===== */
 
 const wrapperStyle = {
@@ -207,7 +265,7 @@ const wrapperStyle = {
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
-  background: "#0f172a",
+  background: "#fcfbfa",
   padding: 16,
 };
 
@@ -216,47 +274,57 @@ const cardStyle = {
   maxWidth: 460,
   padding: 24,
   borderRadius: 16,
-  background: "#020617",
-  border: "1px solid #1f2937",
-  color: "#f9fafb",
+  background: "white",
+  border: "1px solid #e5e7eb",
+  color: "#111827",
+  boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
 };
 
 const inputStyle = {
   flex: 1,
   padding: "10px 12px",
-  borderRadius: 10,
-  border: "1px solid #374151",
-  background: "#020617",
-  color: "#f9fafb",
+  borderRadius: 8,
+  border: "1px solid #d1d5db",
+  background: "white",
+  color: "#111827",
+  fontSize: 14,
+  outline: "none",
+  transition: "all 0.2s",
 };
 
 const eyeBtn = {
   padding: "10px 12px",
-  borderRadius: 10,
-  border: "1px solid #374151",
-  background: "#0b1220",
-  color: "#f9fafb",
+  borderRadius: 8,
+  border: "1px solid #d1d5db",
+  background: "white",
+  color: "#6b7280",
   cursor: "pointer",
+  fontSize: 13,
+  transition: "all 0.2s",
 };
 
 const submitBtn = (loading) => ({
   width: "100%",
-  padding: "10px 12px",
-  borderRadius: 999,
+  padding: "12px",
+  borderRadius: 8,
   border: "none",
-  fontWeight: 900,
+  fontWeight: 600,
+  fontSize: 14,
   cursor: loading ? "not-allowed" : "pointer",
-  background:
-    "linear-gradient(135deg, #22c55e 0%, #16a34a 40%, #22c55e 100%)",
-  color: "#020617",
-  opacity: loading ? 0.75 : 1,
+  background: "#ff8219",
+  color: "white",
+  opacity: loading ? 0.7 : 1,
+  transition: "all 0.2s",
 });
 
 const linkBtn = {
   background: "transparent",
   border: "none",
-  color: "#93c5fd",
+  color: "#ff8219",
   cursor: "pointer",
   textDecoration: "underline",
-  fontWeight: 700,
+  fontWeight: 600,
+  fontSize: 14,
+  transition: "color 0.2s",
 };
+

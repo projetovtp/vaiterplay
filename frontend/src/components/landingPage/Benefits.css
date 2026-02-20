@@ -1,0 +1,222 @@
+/* Benefits Section */
+.benefits-section {
+  padding-top: 80px;
+  padding-bottom: 80px;
+  background: linear-gradient(to bottom right, #37648c, #2d5070);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Pattern */
+.benefits-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Container */
+.benefits-container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 640px) {
+  .benefits-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .benefits-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+/* Header */
+.benefits-header {
+  text-align: center;
+  margin-bottom: 64px;
+  max-width: 896px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Title */
+.benefits-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+
+@media (min-width: 1024px) {
+  .benefits-title {
+    font-size: 48px;
+  }
+}
+
+.benefits-title-highlight {
+  color: #f5c800;
+}
+
+/* Grid */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 768px) {
+  .benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .benefits-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Card */
+.benefits-card {
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s;
+}
+
+.benefits-card:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: scale(1.05);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Card Content */
+.benefits-card-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Card Icon Wrapper */
+.benefits-card-icon-wrapper {
+  flex-shrink: 0;
+}
+
+.benefits-card-icon-container {
+  padding: 12px;
+  background-color: #ff8219;
+  border-radius: 12px;
+  transition: transform 0.3s;
+}
+
+.benefits-card:hover .benefits-card-icon-container {
+  transform: rotate(6deg);
+}
+
+/* Card Icon */
+.benefits-card-icon {
+  width: 24px;
+  height: 24px;
+  color: white;
+}
+
+/* Card Text */
+.benefits-card-text {
+  flex: 1;
+}
+
+/* Card Title */
+.benefits-card-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 8px;
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+/* Card Description */
+.benefits-card-description {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+}
+
+/* CTA */
+.benefits-cta {
+  text-align: center;
+  margin-top: 64px;
+}
+
+/* CTA Box */
+.benefits-cta-box {
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 672px;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* CTA Title */
+.benefits-cta-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 16px;
+  margin-top: 0;
+}
+
+/* CTA Description */
+.benefits-cta-description {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 24px;
+  margin-top: 0;
+}
+
+/* CTA Button */
+.benefits-cta-button {
+  background-color: #f5c800;
+  color: #111827;
+  font-weight: 700;
+  padding: 16px 16px;
+  font-size: 16px;
+  border-radius: 12px;
+  transition: all 0.3s;
+  width: 100%;
+  border: none;
+}
+
+.benefits-cta-button:hover {
+  background-color: #ddb200;
+  transform: scale(1.05);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+@media (min-width: 640px) {
+  .benefits-cta-button {
+    padding: 24px 40px;
+    font-size: 18px;
+    width: auto;
+  }
+}

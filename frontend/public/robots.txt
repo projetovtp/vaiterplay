@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://vaiterplay.com.br/sitemap.xml
+
+# Disallow admin and private routes
+Disallow: /admin/
+Disallow: /login
+Disallow: /gestor/

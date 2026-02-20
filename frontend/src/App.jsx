@@ -30,6 +30,8 @@ import GestorFinanceiroPage from "./pages/gestor/GestorFinanceiroPage";
 import GestorAgendaPage from "./pages/gestor/GestorAgendaPage";
 
 import LoginPage from "./pages/LoginPage"; // tela de login (pública)
+import LandingPage from "./pages/landingPage"; // landing page
+import NotFoundPage from "./pages/NotFoundPage"; // página 404
 
 // ✅ Novas telas públicas (Modelo A)
 import EsqueciSenhaPage from "./pages/EsqueciSenhaPage";
@@ -41,8 +43,8 @@ import RotaPrivada from "./components/RotaPrivada"; // guarda de rota (admin/ges
 function App() {
   return (
     <Routes>
-      {/* Raiz manda para /login */}
-      <Route path="/" element={<Navigate to="/login" replace />} />
+      {/* Landing Page na rota raiz */}
+      <Route path="/" element={<LandingPage />} />
 
       {/* Telas Públicas */}
       <Route path="/login" element={<LoginPage />} />
@@ -114,8 +116,8 @@ function App() {
         <Route path="financeiro" element={<GestorFinanceiroPage />} />
       </Route>
 
-      {/* Qualquer outra rota → volta pro login */}
-      <Route path="*" element={<Navigate to="/login" replace />} />
+      {/* Página 404 para rotas não encontradas */}
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

@@ -2,25 +2,28 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Label } from "../components/ui/label";
+import { Eye, EyeOff, Lock, Mail } from "lucide-react";
+import loginImage from "../assets/23d74f35-26f6-49bd-9d7a-06996653420f (1).png";
+import logo from "../assets/Logos PNG - Vai Ter Play_Logotipo-02 (1).png";
+import "./LoginPage.css";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
-
-  // aviso principal (mais chamativo)
+  const [lembrarMe, setLembrarMe] = useState(false);
   const [erro, setErro] = useState("");
-  const [tipoErro, setTipoErro] = useState("erro"); // "erro" | "aviso" | "info"
-
+  const [tipoErro, setTipoErro] = useState("erro");
   const [carregando, setCarregando] = useState(false);
   const [mostrarSenha, setMostrarSenha] = useState(false);
 
   const navigate = useNavigate();
   const { login } = useAuth();
-
   const inputEmailRef = useRef(null);
 
   useEffect(() => {
-    // foca no email ao abrir
     inputEmailRef.current?.focus?.();
   }, []);
 
@@ -32,13 +35,11 @@ export default function LoginPage() {
 
     const s = String(msg).toLowerCase();
 
-    // heurísticas simples pra deixar mais claro pro usuário
-    // (sem depender do backend mudar mensagens)
     if (s.includes("senha") && (s.includes("invál") || s.includes("incorre") || s.includes("errad"))) {
       return {
         tipo: "erro",
         titulo: "Senha incorreta",
-        texto: "A senha informada não confere. Tente novamente ou clique em “Esqueci minha senha”.",
+        texto: "A senha informada não confere. Tente novamente ou clique em \"Esqueci minha senha\".",
         raw: msg,
       };
     }
@@ -105,13 +106,11 @@ export default function LoginPage() {
 
       const usuario = await login(emailNorm, senha);
 
-      // 1) Se for obrigado trocar senha, vai pra tela específica
       if (usuario?.precisa_trocar_senha) {
         navigate("/trocar-senha");
         return;
       }
 
-      // 2) Redireciona por tipo (backend já devolve "admin" / "gestor")
       if (usuario?.tipo === "admin") {
         navigate("/admin");
       } else if (usuario?.tipo === "gestor") {
@@ -129,251 +128,170 @@ export default function LoginPage() {
     }
   }
 
-  const alertStyle = (() => {
-    if (tipoErro === "info") {
-      return {
-        background: "rgba(59,130,246,0.12)",
-        border: "1px solid rgba(59,130,246,0.35)",
-        color: "#bfdbfe",
-      };
-    }
-    if (tipoErro === "aviso") {
-      return {
-        background: "rgba(245,158,11,0.12)",
-        border: "1px solid rgba(245,158,11,0.35)",
-        color: "#fde68a",
-      };
-    }
-    return {
-      background: "rgba(239,68,68,0.12)",
-      border: "1px solid rgba(239,68,68,0.35)",
-      color: "#fecaca",
-    };
-  })();
-
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: "#0f172a",
-        color: "#f9fafb",
-        padding: 16,
-      }}
-    >
-      <div
-        style={{
-          width: "100%",
-          maxWidth: 420,
-          padding: 24,
-          borderRadius: 16,
-          backgroundColor: "#020617",
-          boxShadow: "0 10px 30px rgba(0,0,0,0.4)",
-          border: "1px solid #1f2937",
-        }}
-      >
-        <h1 style={{ fontSize: 24, marginBottom: 8, textAlign: "center" }}>
-          VaiTerPlay – Login
-        </h1>
-        <p
-          style={{
-            fontSize: 14,
-            marginBottom: 18,
-            textAlign: "center",
-            color: "#9ca3af",
-          }}
-        >
-          Acesse com seu usuário <strong>Admin</strong> ou <strong>Gestor</strong>
-        </p>
+    <div className="login-page-wrapper">
+      {/* Image Section - 2/3 */}
+      <div className="login-image-section">
+        <img 
+          src={loginImage}
+          alt="Área de login VaiTerPlay - Sistema de agendamento de quadras"
+        />
+      </div>
 
-        {/* AVISO MAIS CLARO / CHAMATIVO */}
-        {erro && (
-          <div
-            role="alert"
-            style={{
-              marginBottom: 14,
-              padding: "10px 12px",
-              borderRadius: 12,
-              fontSize: 13,
-              lineHeight: 1.35,
-              ...alertStyle,
-            }}
-          >
-            {erro}
-            <div style={{ marginTop: 8, display: "flex", gap: 10, flexWrap: "wrap" }}>
-              <button
-                type="button"
-                onClick={() => navigate("/esqueci-senha")}
-                disabled={carregando}
-                style={{
-                  padding: "8px 10px",
-                  borderRadius: 10,
-                  border: "1px solid #374151",
-                  backgroundColor: "#0b1220",
-                  color: "#f9fafb",
-                  cursor: carregando ? "not-allowed" : "pointer",
-                  fontSize: 12,
-                  opacity: carregando ? 0.7 : 1,
-                }}
-              >
-                Esqueci minha senha
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setErro("");
-                  setTipoErro("erro");
-                  inputEmailRef.current?.focus?.();
-                }}
-                disabled={carregando}
-                style={{
-                  padding: "8px 10px",
-                  borderRadius: 10,
-                  border: "1px solid #374151",
-                  backgroundColor: "transparent",
-                  color: "#cbd5e1",
-                  cursor: carregando ? "not-allowed" : "pointer",
-                  fontSize: 12,
-                  opacity: carregando ? 0.7 : 1,
-                }}
-              >
-                Tentar novamente
-              </button>
-            </div>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit}>
-          <div style={{ marginBottom: 16 }}>
-            <label
-              htmlFor="email"
-              style={{ display: "block", marginBottom: 4, fontSize: 14 }}
-            >
-              E-mail
-            </label>
-            <input
-              ref={inputEmailRef}
-              id="email"
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              style={{
-                width: "100%",
-                padding: "10px 12px",
-                borderRadius: 8,
-                border: "1px solid #374151",
-                backgroundColor: "#020617",
-                color: "#f9fafb",
-                fontSize: 14,
-                outline: "none",
-              }}
-              placeholder="admin@vaiterplay.com"
-              autoComplete="email"
-              disabled={carregando}
+      {/* Login Form Section - 1/3 */}
+      <div className="login-form-section">
+        <div className="login-content">
+          {/* Logo */}
+          <div className="login-header">
+            <img 
+              src={logo}
+              alt="VaiTerPlay"
+              className="login-logo"
             />
+            <h2 className="login-title">
+              Área do Gestor
+            </h2>
+            <p className="login-subtitle">
+              Entre com suas credenciais para acessar o painel
+            </p>
           </div>
 
-          <div style={{ marginBottom: 10 }}>
-            <label
-              htmlFor="senha"
-              style={{ display: "block", marginBottom: 4, fontSize: 14 }}
-            >
-              Senha
-            </label>
+          {/* Login Form */}
+          <div className="login-card">
+            {erro && (
+              <div className={`login-error login-error-${tipoErro}`}>
+                {erro}
+              </div>
+            )}
 
-            <div style={{ display: "flex", gap: 8 }}>
-              <input
-                id="senha"
-                type={mostrarSenha ? "text" : "password"}
-                required
-                value={senha}
-                onChange={(e) => setSenha(e.target.value)}
-                style={{
-                  flex: 1,
-                  padding: "10px 12px",
-                  borderRadius: 8,
-                  border: "1px solid #374151",
-                  backgroundColor: "#020617",
-                  color: "#f9fafb",
-                  fontSize: 14,
-                  outline: "none",
-                }}
-                placeholder="Sua senha"
-                autoComplete="current-password"
-                disabled={carregando}
-              />
+            <form onSubmit={handleSubmit} className="login-form">
+              {/* Email Field */}
+              <div className="form-field">
+                <Label htmlFor="email">
+                  Email
+                </Label>
+                <div className="input-wrapper">
+                  <Mail className="input-icon" size={20} />
+                  <Input
+                    ref={inputEmailRef}
+                    id="email"
+                    name="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Digite seu e-mail"
+                    className="pl-10"
+                    required
+                    disabled={carregando}
+                    autoComplete="email"
+                  />
+                </div>
+              </div>
 
-              <button
-                type="button"
-                onClick={() => setMostrarSenha((v) => !v)}
-                style={{
-                  padding: "10px 12px",
-                  borderRadius: 8,
-                  border: "1px solid #374151",
-                  backgroundColor: "#0b1220",
-                  color: "#f9fafb",
-                  cursor: carregando ? "not-allowed" : "pointer",
-                  fontSize: 13,
-                  whiteSpace: "nowrap",
-                  opacity: carregando ? 0.7 : 1,
-                }}
+              {/* Password Field */}
+              <div className="form-field">
+                <Label htmlFor="senha">
+                  Senha
+                </Label>
+                <div className="input-wrapper">
+                  <Lock className="input-icon" size={20} />
+                  <Input
+                    id="senha"
+                    name="senha"
+                    type={mostrarSenha ? "text" : "password"}
+                    value={senha}
+                    onChange={(e) => setSenha(e.target.value)}
+                    placeholder="Digite sua senha"
+                    className="pl-10 pr-10"
+                    required
+                    disabled={carregando}
+                    autoComplete="current-password"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setMostrarSenha(!mostrarSenha)}
+                    className="password-toggle"
+                    disabled={carregando}
+                    title={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
+                  >
+                    {mostrarSenha ? (
+                      <EyeOff size={20} />
+                    ) : (
+                      <Eye size={20} />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Remember & Forgot */}
+              <div className="form-options">
+                <div className="checkbox-wrapper">
+                  <input
+                    id="remember"
+                    name="remember"
+                    type="checkbox"
+                    checked={lembrarMe}
+                    onChange={(e) => setLembrarMe(e.target.checked)}
+                    disabled={carregando}
+                    className="checkbox-input"
+                  />
+                  <label htmlFor="remember" className="checkbox-label">
+                    Lembrar-me
+                  </label>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => navigate("/esqueci-senha")}
+                  className="forgot-password-link"
+                  disabled={carregando}
+                >
+                  Esqueceu a senha?
+                </button>
+              </div>
+
+              {/* Submit Button */}
+              <Button
+                type="submit"
                 disabled={carregando}
-                title={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
+                className="w-full h-12 text-base"
+                size="lg"
               >
-                {mostrarSenha ? "Ocultar" : "Mostrar"}
-              </button>
-            </div>
+                {carregando ? "Entrando..." : "Entrar"}
+              </Button>
 
-            <div style={{ marginTop: 10, textAlign: "right" }}>
-              <button
+              {/* Divider */}
+              <div className="form-divider">
+                <span>ou</span>
+              </div>
+
+              {/* Back to Home */}
+              <Button
                 type="button"
-                onClick={() => navigate("/esqueci-senha")}
-                style={{
-                  background: "transparent",
-                  border: "none",
-                  color: "#9ca3af",
-                  cursor: carregando ? "not-allowed" : "pointer",
-                  textDecoration: "underline",
-                  fontSize: 13,
-                  padding: 0,
-                  opacity: carregando ? 0.7 : 1,
-                }}
+                variant="outline"
+                onClick={() => navigate("/")}
                 disabled={carregando}
+                className="w-full h-12 text-base"
+                size="lg"
               >
-                Esqueci minha senha
-              </button>
-            </div>
+                Voltar para o site
+              </Button>
+            </form>
           </div>
 
-          <button
-            type="submit"
-            disabled={carregando}
-            style={{
-              width: "100%",
-              padding: "10px 12px",
-              borderRadius: 999,
-              border: "none",
-              fontSize: 15,
-              fontWeight: 600,
-              cursor: carregando ? "not-allowed" : "pointer",
-              background:
-                "linear-gradient(135deg, #22c55e 0%, #16a34a 40%, #22c55e 100%)",
-              color: "#020617",
-              opacity: carregando ? 0.7 : 1,
-              marginTop: 6,
-            }}
-          >
-            {carregando ? "Entrando..." : "Entrar"}
-          </button>
-        </form>
-
-        {/* ajuda discreta */}
-        <div style={{ marginTop: 14, fontSize: 12, color: "#94a3b8", textAlign: "center" }}>
-          Dica: se você redefiniu a senha do Admin agora, tente entrar novamente com a senha nova.
+          {/* Sign Up Link */}
+          <div className="login-footer">
+            <p>
+              Ainda não tem uma conta?{" "}
+              <button
+                type="button"
+                onClick={() => navigate("/")}
+                className="demo-link"
+              >
+                Solicite uma demonstração
+              </button>
+            </p>
+          </div>
         </div>
       </div>
     </div>

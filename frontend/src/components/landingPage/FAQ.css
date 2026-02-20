@@ -1,0 +1,162 @@
+/* FAQ Section */
+.faq-section {
+  padding-top: 80px;
+  padding-bottom: 80px;
+  background-color: white;
+}
+
+/* Container */
+.faq-container {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 640px) {
+  .faq-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .faq-container {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+/* Content */
+.faq-content {
+  max-width: 768px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Header */
+.faq-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+/* Title */
+.faq-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+
+@media (min-width: 1024px) {
+  .faq-title {
+    font-size: 48px;
+  }
+}
+
+/* Description */
+.faq-description {
+  font-size: 20px;
+  color: #4B5563;
+  margin: 0;
+}
+
+/* Accordion */
+.faq-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* FAQ Item */
+.faq-item {
+  background: linear-gradient(to bottom right, #F9FAFB, white);
+  border: 2px solid #F3F4F6;
+  border-radius: 16px;
+  padding-left: 24px;
+  padding-right: 24px;
+  transition: all 0.3s;
+}
+
+.faq-item:hover {
+  border-color: #ff8219;
+}
+
+.faq-item-open {
+  border-color: #ff8219;
+}
+
+/* FAQ Trigger */
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 24px 0;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.faq-trigger:hover {
+  text-decoration: none;
+}
+
+.faq-trigger:hover .faq-question {
+  color: #ff8219;
+}
+
+.faq-trigger-open .faq-question {
+  color: #ff8219;
+}
+
+/* FAQ Question */
+.faq-question {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  transition: color 0.2s;
+  flex: 1;
+}
+
+/* FAQ Chevron */
+.faq-chevron {
+  width: 20px;
+  height: 20px;
+  color: #6B7280;
+  transition: transform 0.3s, color 0.2s;
+  flex-shrink: 0;
+  margin-left: 16px;
+}
+
+.faq-chevron-open {
+  transform: rotate(180deg);
+  color: #ff8219;
+}
+
+.faq-trigger:hover .faq-chevron {
+  color: #ff8219;
+}
+
+/* FAQ Content Wrapper */
+.faq-content-wrapper {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+.faq-content-wrapper-open {
+  max-height: 500px;
+}
+
+/* FAQ Answer */
+.faq-answer {
+  font-size: 16px;
+  color: #4B5563;
+  line-height: 1.625;
+  padding-bottom: 24px;
+}
